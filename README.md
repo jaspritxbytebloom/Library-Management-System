@@ -123,4 +123,4 @@ library-management-system/
 
 ## License
 
-Free to use and adapt for coursework, portfolio, or personal projects.
+Made by jaspritXbytebloom. Free to use and adapt for coursework, portfolio, or personal projects.

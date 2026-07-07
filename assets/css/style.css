@@ -1,0 +1,172 @@
+/* ==========================================================
+   Library Management System — "Card Catalog" theme
+   Palette: Ink Navy #1B2A4A, Parchment #F6F1E7, Brass #B08D57,
+            Sage #4C6B57 (success), Brick #8C3B3B (danger/overdue)
+   Display face: Source Serif 4 | Body/UI face: Inter
+   ========================================================== */
+
+:root {
+  --ink-navy: #1B2A4A;
+  --ink-navy-light: #24365c;
+  --parchment: #F6F1E7;
+  --parchment-dark: #ECE4D2;
+  --brass: #B08D57;
+  --brass-light: #d8bd8c;
+  --sage: #4C6B57;
+  --brick: #8C3B3B;
+  --ink-text: #2A2A28;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--parchment);
+  color: var(--ink-text);
+  margin: 0;
+}
+
+h1, h2, h3, h4, .brand-serif {
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: var(--ink-navy);
+}
+
+/* ---------- Layout shell ---------- */
+.app-wrapper { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 250px;
+  background: var(--ink-navy);
+  color: #fff;
+  flex-shrink: 0;
+  position: relative;
+  border-right: 6px solid var(--brass);
+}
+.sidebar-brand {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 1.5rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  display: flex; align-items: center; gap: .5rem;
+}
+.sidebar-brand i { color: var(--brass-light); }
+.sidebar-nav { padding: .75rem 0; }
+.sidebar-nav .nav-link {
+  color: rgba(255,255,255,.78);
+  padding: .65rem 1.25rem;
+  display: flex; align-items: center; gap: .65rem;
+  border-left: 3px solid transparent;
+  font-size: .93rem;
+}
+.sidebar-nav .nav-link:hover { background: rgba(255,255,255,.06); color: #fff; }
+.sidebar-nav .nav-link.active {
+  background: rgba(176,141,87,.16);
+  border-left-color: var(--brass);
+  color: #fff;
+  font-weight: 600;
+}
+
+.app-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid var(--parchment-dark);
+}
+
+/* ---------- Cards / stat tiles (the "catalog drawer" signature) ---------- */
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--parchment-dark);
+  border-top: 4px solid var(--brass);
+  border-radius: 4px;
+  padding: 1.1rem 1.3rem;
+}
+.stat-card .stat-label {
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #7a7264;
+  font-weight: 600;
+}
+.stat-card .stat-value {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink-navy);
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--parchment-dark);
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+/* ---------- Tables ---------- */
+.table thead th {
+  background: var(--ink-navy);
+  color: #fff;
+  font-weight: 500;
+  font-size: .82rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  border: none;
+  vertical-align: middle;
+}
+.table td { vertical-align: middle; font-size: .92rem; }
+.table-hover tbody tr:hover { background: var(--parchment-dark); }
+
+/* "catalog ticket" badges for status */
+.ticket {
+  display: inline-block;
+  padding: .25rem .6rem;
+  border-radius: 3px;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.ticket-issued  { background: #fdf2e3; color: var(--brass); border: 1px solid var(--brass-light); }
+.ticket-returned{ background: #eaf1ec; color: var(--sage);  border: 1px solid #b6cdbf; }
+.ticket-overdue { background: #f7e7e7; color: var(--brick); border: 1px solid #d9a9a9; }
+.ticket-active  { background: #eaf1ec; color: var(--sage);  border: 1px solid #b6cdbf; }
+.ticket-suspended{ background:#f7e7e7; color: var(--brick); border: 1px solid #d9a9a9; }
+
+/* ---------- Buttons ---------- */
+.btn-brand {
+  background: var(--ink-navy);
+  border-color: var(--ink-navy);
+  color: #fff;
+}
+.btn-brand:hover { background: var(--ink-navy-light); color: #fff; }
+.btn-outline-brand {
+  color: var(--ink-navy);
+  border-color: var(--ink-navy);
+}
+.btn-outline-brand:hover { background: var(--ink-navy); color: #fff; }
+
+/* ---------- Auth page ---------- */
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink-navy);
+  background-image: linear-gradient(160deg, var(--ink-navy) 0%, #10192e 100%);
+}
+.auth-card {
+  background: var(--parchment);
+  border-top: 6px solid var(--brass);
+  border-radius: 6px;
+  padding: 2.5rem 2.25rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+
+@media (max-width: 991.98px) {
+  .sidebar { position: fixed; left: -250px; top: 0; bottom: 0; z-index: 1030; transition: left .2s ease; }
+  .sidebar.show { left: 0; }
+}
+
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }

@@ -106,9 +106,9 @@ library-management-system/
 
 ## Configuration knobs (`config/config.php`)
 
-- `CURRENCY_SYMBOL` — defaults to `R` (South African Rand).
+- `CURRENCY_SYMBOL` — defaults to `₹` (Indian Money).
 - `LOAN_PERIOD_DAYS` — default borrowing period, defaults to 14 days.
-- `FINE_PER_DAY` — late fine per day overdue, defaults to `2.00`.
+- `FINE_PER_DAY` — late fine per day overdue, defaults to `5.00`.
 
 ---
 
